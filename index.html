@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Calculator</title>
+    <meta name="description" content="Calculate budget and ingredients for your program seamlessly.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>Program Budget Calculator</h1>
+            <p>Plan your event budget and required ingredients effortlessly.</p>
+            <button id="reset-btn" class="secondary-btn">Reset All Data</button>
+        </header>
+
+        <main class="grid-layout">
+            <!-- Left Column: Input and Contributions -->
+            <div class="left-col">
+                <section class="card input-section">
+                    <h2>Add Contribution</h2>
+                    <form id="contribution-form">
+                        <div class="input-group">
+                            <label for="person-count">Number of People</label>
+                            <input type="number" id="person-count" min="1" required placeholder="e.g., 5">
+                        </div>
+                        <div class="input-group">
+                            <label for="money-amount">Money Contributed (Won)</label>
+                            <input type="number" id="money-amount" min="0" required placeholder="e.g., 50000">
+                        </div>
+                        <button type="submit" class="primary-btn">Add Contribution</button>
+                    </form>
+                </section>
+
+                <section class="card list-section">
+                    <h2>Contributions List</h2>
+                    <ul id="contributions-list">
+                        <!-- Entries will be added here dynamically -->
+                    </ul>
+                </section>
+            </div>
+
+            <!-- Right Column: Calculation Dashboard -->
+            <div class="right-col">
+                <section class="card summary-section">
+                    <h2>Budget Summary</h2>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <span class="label">Total People</span>
+                            <span class="value" id="total-people-display">0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">Total Collected</span>
+                            <span class="value" id="total-collected-display">0 W</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">Estimated Cost</span>
+                            <span class="value" id="total-cost-display">0 W</span>
+                        </div>
+                        <div class="summary-item highlight">
+                            <span class="label">Remaining Budget</span>
+                            <span class="value" id="remaining-budget-display">0 W</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card ingredients-section">
+                    <h2>Ingredients Breakdown</h2>
+                    <ul class="ingredients-list">
+                        <li>
+                            <div class="item-name">Rice (1kg / 6 people)</div>
+                            <div class="item-details"><span id="rice-amount">0</span> kg</div>
+                            <div class="item-cost"><span id="rice-cost">0</span> W</div>
+                        </li>
+                        <li>
+                            <div class="item-name">Chicken (1 pc / 4 people)</div>
+                            <div class="item-details"><span id="chicken-amount">0</span> pcs</div>
+                            <div class="item-cost"><span id="chicken-cost">0</span> W</div>
+                        </li>
+                        <li>
+                            <div class="item-name">Masala (Fixed 10 pcs)</div>
+                            <div class="item-details"><span id="masala-amount">10</span> pcs</div>
+                            <div class="item-cost"><span id="masala-cost">40,000</span> W</div>
+                        </li>
+                        <li>
+                            <div class="item-name">Drinks (1 / person)</div>
+                            <div class="item-details"><span id="drinks-amount">0</span> pcs</div>
+                            <div class="item-cost"><span id="drinks-cost">0</span> W</div>
+                        </li>
+                        <li>
+                            <div class="item-name">Oil, Onion, Others (Fixed)</div>
+                            <div class="item-details">-</div>
+                            <div class="item-cost"><span id="others-cost">30,000</span> W</div>
+                        </li>
+                        <li>
+                            <div class="item-name">Extra (Fixed)</div>
+                            <div class="item-details">-</div>
+                            <div class="item-cost"><span id="extra-cost">50,000</span> W</div>
+                        </li>
+                        <li>
+                            <div class="item-name">Chairs (Half of total people)</div>
+                            <div class="item-details"><span id="chairs-amount">0</span> pcs</div>
+                            <div class="item-cost"><span id="chairs-cost">0</span> W</div>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
